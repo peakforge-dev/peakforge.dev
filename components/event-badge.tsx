@@ -80,7 +80,7 @@ export function EventBadge({ event }: { event: ProjectEvent }) {
       href={event.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`In-App Event: ${label}`}
+      aria-label={`Aktion in der App: ${label}`}
       className="
         absolute top-3 right-3 z-10
         inline-flex items-center gap-1.5

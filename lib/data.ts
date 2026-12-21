@@ -35,39 +35,31 @@ export interface Project {
   github?: string;
   appStore?: string;
   url?: string;
+  urlLabel?: string;
   icon?: string;
   thumbnail?: string;
+  illustration?: "light" | "timing" | "code" | "game" | "seeds";
   overlay?: ProjectOverlay;
   event?: ProjectEvent;
 }
 
-// Defined before `projects` so the DevTools card can show the live tool count.
-export const tools: Project[] = [
-  {
-    name: "PfP",
-    category: "Planning Tool",
-    description:
-      "Pflanzenflächenplanung — Flächen- und Sortimentsplanung für Gartencenter.",
-    status: "Active",
-    url: "https://pfp.peakforge.dev",
-    github: "https://github.com/peakforge-dev/PfP",
-  },
-  {
-    name: "Seedbase",
-    category: "Garden Tool",
-    description:
-      "Saatgut-Datenbank mit lokalen Kulturdaten für das Schweizer Mittelland und optionaler KI-Anreicherung.",
-    status: "Active",
-    url: "https://seedbase.peakforge.dev",
-  },
-];
+export const hoho = {
+  name: "Pokémon HOHO",
+  illustration: "game",
+  category: "ROM-Hack",
+  description: "Ein Paket ist verschwunden. Folge seiner Spur durch das verschneite Hoenn. Auf der HOHO-Website kannst du direkt im Browser spielen und die Komplettlösung nachschlagen.",
+  url: "https://hoho.peakforge.dev",
+  urlLabel: "Zur HOHO-Website",
+} satisfies Project;
 
 export const projects: Project[] = [
+  hoho,
   {
     name: "LuxMaster",
-    category: "iOS App",
-    description: "Professional light measurement using the iPhone camera.",
-    status: "Active",
+    illustration: "light",
+    category: "iOS-App",
+    description: "Lichtmessung mit der iPhone-Kamera – einfach erfassen, wie hell deine Umgebung ist.",
+    status: "Aktiv",
     github: "https://github.com/peakforge-dev/luxmaster",
     appStore: "https://apps.apple.com/ch/app/luxmaster/id6760295083",
     icon: "/images/icon-luxmaster.png",
@@ -76,7 +68,7 @@ export const projects: Project[] = [
       eyebrow: "Tageslicht",
       stat: { value: "12'400", unit: "lx" },
       wordmark: "LuxMaster",
-      tagline: "iPhone Light Meter",
+      tagline: "Lichtmessung mit dem iPhone",
     },
     event: {
       title: "Sonnenwende '26",
@@ -89,62 +81,24 @@ export const projects: Project[] = [
     },
   },
   {
-    name: "Legate",
-    category: "Companion App",
+    name: "Seedbase",
+    illustration: "seeds",
+    category: "Gartenwerkzeug",
     description:
-      "Companion tool for Travian Kingdoms — timing, coordination, and planning.",
-    status: "Active",
-    github: "https://github.com/peakforge-dev/legate",
-    icon: "/images/icon-legate.png",
-    thumbnail: "/images/legate-thumbnail.png",
-    overlay: {
-      eyebrow: "Defense Call",
-      stat: { value: "01:23:45" },
-      wordmark: "Legate",
-      tagline: "Travian Defense Timing",
-      tone: "dark",
-    },
-  },
-  {
-    name: "RunSmart",
-    category: "Training Tool",
-    description: "Practical training planning for endurance athletes.",
-    status: "In Development",
-    github: "https://github.com/peakforge-dev/runsmart",
-    thumbnail: "/images/runsmart-thumbnail.png",
-    overlay: {
-      eyebrow: "Z2 Pace",
-      stat: { value: "5:24", unit: "/km" },
-      wordmark: "RunSmart",
-      tagline: "Plan. Run. Peak.",
-      tone: "dark",
-    },
-  },
-  {
-    name: "DevTools",
-    category: "Developer Utilities",
-    description:
-      "A growing collection of small tools for everyday workflows.",
-    url: "/tools",
-    thumbnail: "/images/devtools-thumbnail.png",
-    overlay: {
-      eyebrow: "Toolkit",
-      stat: { value: String(tools.length), unit: tools.length === 1 ? "tool" : "tools" },
-      wordmark: "DevTools",
-      tagline: "Everyday utilities",
-      tone: "dark",
-    },
+      "Saatgut-Datenbank mit lokalen Kulturdaten für das Schweizer Mittelland und optionaler KI-Anreicherung.",
+    status: "Pausiert",
+    url: "https://seedbase.peakforge.dev",
   },
 ];
 
 export const siteConfig = {
   name: "Peakforge",
-  motto: "Build useful things.",
-  description: "Peakforge builds small useful software.",
+  motto: "Nützliche Ideen. Einfach umgesetzt.",
+  description: "Von der Lichtmessung mit dem iPhone bis zum Weihnachtsabenteuer in Hoenn.",
   github: "https://github.com/peakforge-dev",
   email: "hello@peakforge.dev",
   whatsapp: {
-    label: "Message on WhatsApp",
+    label: "Nachricht auf WhatsApp",
     href: "/whatsapp",
   },
   domain: "peakforge.dev",

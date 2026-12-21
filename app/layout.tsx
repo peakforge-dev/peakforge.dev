@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Peakforge — Build useful things",
+  title: "Peakforge — Software für den Alltag",
   description:
-    "Independent software studio building simple apps and useful tools.",
+    "Nützliche Apps und eigene Projekte. Unabhängig entwickelt von Peakforge.",
   metadataBase: new URL("https://peakforge.dev"),
   icons: {
     icon: [
@@ -14,19 +14,19 @@ export const metadata: Metadata = {
     apple: "/images/logo-icon-256.png",
   },
   openGraph: {
-    title: "Peakforge — Build useful things",
+    title: "Peakforge — Software für den Alltag",
     description:
-      "Independent software studio building simple apps and useful tools.",
+      "Nützliche Apps und eigene Projekte. Unabhängig entwickelt von Peakforge.",
     url: "https://peakforge.dev",
     siteName: "Peakforge",
-    locale: "en_US",
+    locale: "de_CH",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Peakforge — Build useful things",
+    title: "Peakforge — Software für den Alltag",
     description:
-      "Independent software studio building simple apps and useful tools.",
+      "Nützliche Apps und eigene Projekte. Unabhängig entwickelt von Peakforge.",
   },
   robots: {
     index: true,
@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="de">
       <body>{children}</body>
     </html>
   );

@@ -1,19 +1,19 @@
 const principles = [
   {
-    label: "Simple",
-    text: "No unnecessary complexity. Every feature earns its place.",
+    label: "Einfach",
+    text: "So viel wie nötig, so einfach wie möglich. Jede Funktion hat einen konkreten Zweck.",
   },
   {
-    label: "Useful",
-    text: "Software should solve real problems clearly and directly.",
+    label: "Nützlich",
+    text: "Aus praktischen Herausforderungen entstehen Werkzeuge, die im Alltag helfen.",
   },
   {
-    label: "Clear",
-    text: "Good tools get out of the way. Clean interfaces, obvious behavior.",
+    label: "Klar",
+    text: "Übersichtliche Oberflächen und nachvollziehbare Abläufe halten den Kopf frei.",
   },
 ];
 
-const focus = ["Apps", "Tools", "Automation"];
+const focus = ["Apps", "Werkzeuge", "Automatisierung"];
 
 export function Studio() {
   return (
@@ -24,7 +24,7 @@ export function Studio() {
             Studio
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text max-w-lg">
-            Independent development studio focused on useful software and simple tools.
+            Unabhängig entwickelt. Für Aufgaben, die wirklich anfallen.
           </h2>
         </div>
 
@@ -43,7 +43,7 @@ export function Studio() {
 
         <div className="border-t border-border-subtle pt-8">
           <p className="text-[12px] font-medium uppercase tracking-widest text-text-muted mb-4">
-            Focus areas
+            Schwerpunkte
           </p>
           <div className="flex flex-wrap gap-3">
             {focus.map((f) => (

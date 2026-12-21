@@ -3,6 +3,7 @@ import Link from "next/link";
 import { projects } from "@/lib/data";
 import type { Project } from "@/lib/data";
 import { EventBadge } from "@/components/event-badge";
+import { ProjectIllustration } from "@/components/project-illustration";
 
 const isInternal = (url: string) => url.startsWith("/");
 
@@ -13,10 +14,10 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className="group border border-border rounded-lg overflow-hidden bg-bg hover:border-border/80 transition-colors">
       {/* Project visual */}
       <div className="aspect-[16/10] border-b border-border relative overflow-hidden">
-        {visual ? (
+        {project.illustration ? <ProjectIllustration kind={project.illustration} name={project.name} /> : visual ? (
           <Image
             src={visual}
-            alt={`${project.name} project preview`}
+            alt={`${project.name} Projektvorschau`}
             fill
             sizes="(min-width: 768px) 540px, calc(100vw - 48px)"
             quality={100}
@@ -31,7 +32,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </div>
           </div>
         )}
-        {project.overlay && (() => {
+        {!project.illustration && project.overlay && (() => {
           const dark = project.overlay.tone === "dark";
           const primary = dark ? "text-[#F2E6C8]" : "text-[#1A0700]";
           const eyebrowColor = dark ? "text-[#DCAE55]" : "text-[#2A0F00]/75";
@@ -91,7 +92,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.status && (
             <>
               <span className="text-text-muted/40" aria-hidden="true">·</span>
-              <span className="text-[11px] font-medium text-accent/80">
+              <span className={`text-[11px] font-medium ${(project.status === "Paused" || project.status === "Pausiert") ? "text-text-secondary" : "text-accent/80"}`}>
                 {project.status}
               </span>
             </>
@@ -103,14 +104,14 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="text-[14px] text-text-secondary leading-relaxed">
           {project.description}
         </p>
-        <div className="flex items-center gap-4 mt-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mt-3">
           {project.url && (
             isInternal(project.url) ? (
               <Link
                 href={project.url}
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-accent hover:text-accent-hover transition-colors"
               >
-                Open
+                {project.urlLabel ?? "Öffnen"}
                 <span className="text-[11px]">&rarr;</span>
               </Link>
             ) : (
@@ -120,7 +121,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-accent hover:text-accent-hover transition-colors"
               >
-                Open
+                {project.urlLabel ?? "Öffnen"}
                 <span className="text-[11px]">&#x2197;</span>
               </a>
             )
@@ -155,21 +156,18 @@ export function ProjectCard({ project }: { project: Project }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 md:py-32 bg-bg">
+    <section id="projects" className="scroll-mt-20 py-24 md:py-32 bg-bg">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-14">
           <p className="text-[13px] font-medium tracking-widest uppercase text-accent mb-3">
-            Projects
+            Projekte
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text">
-            Selected work
+            Unsere Projekte
           </h2>
-          <p className="mt-3 text-text-secondary max-w-lg">
-            A mix of apps, tools, and utilities — each built to solve a real problem.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}

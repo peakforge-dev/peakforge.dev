@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { siteConfig } from "@/lib/data";
+import { hoho, siteConfig } from "@/lib/data";
 
 function GridPattern() {
   return (
@@ -25,9 +25,9 @@ function GridPattern() {
 
 export function Hero() {
   return (
-    <section className="relative min-h-[85vh] flex items-center bg-bg">
+    <section className="relative min-h-[65vh] flex items-center bg-bg">
       <GridPattern />
-      <div className="relative mx-auto max-w-6xl px-6 py-32 md:py-40">
+      <div className="relative mx-auto w-full max-w-6xl px-6 pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3 mb-6">
             <Image
@@ -42,26 +42,25 @@ export function Hero() {
             </p>
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.1] text-text">
-            Build useful things.
+            Apps, Spiele und Werkzeuge.
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-text-secondary leading-relaxed max-w-lg">
             {siteConfig.description}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href="#projects"
-              className="inline-flex items-center h-10 px-6 text-[14px] font-medium rounded-md bg-text text-bg hover:bg-text/90 transition-colors"
-            >
-              View projects
-            </a>
-            <a
-              href={siteConfig.github}
+              href={hoho.url}
               target="_blank"
               rel="noopener noreferrer"
+              className="inline-flex items-center h-10 px-6 text-[14px] font-medium rounded-md bg-text text-bg hover:bg-text/90 transition-colors"
+            >
+              Pokémon HOHO spielen <span aria-hidden="true" className="ml-1.5">↗</span>
+            </a>
+            <a
+              href="#projects"
               className="inline-flex items-center h-10 px-6 text-[14px] font-medium rounded-md border border-border text-text hover:bg-bg-subtle transition-colors"
             >
-              GitHub
-              <span className="ml-1.5 text-[11px] text-text-muted">&#x2197;</span>
+              Alle Projekte
             </a>
           </div>
         </div>

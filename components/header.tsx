@@ -5,8 +5,8 @@ import Image from "next/image";
 import { siteConfig } from "@/lib/data";
 
 const navLinks = [
-  { label: "Projects", href: "/#projects" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Projekte", href: "/#projects" },
+  { label: "Kontakt", href: "/#contact" },
 ];
 
 export function Header() {
@@ -14,6 +14,7 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -23,7 +24,7 @@ export function Header() {
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         scrolled
           ? "bg-bg/80 backdrop-blur-lg border-b border-border-subtle"
-          : "bg-transparent"
+          : "bg-bg/95"
       }`}
     >
       <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">

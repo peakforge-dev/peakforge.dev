@@ -6,14 +6,13 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-lg">
           <p className="text-[13px] font-medium tracking-widest uppercase text-accent mb-3">
-            Contact
+            Kontakt
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text mb-4">
-            Get in touch
+            Lass uns sprechen.
           </h2>
           <p className="text-text-secondary leading-relaxed mb-10">
-            Questions, ideas, or project inquiries — always happy to hear from
-            you.
+            Du hast eine Frage, eine Idee oder ein Projekt im Kopf? Schreib mir.
           </p>
 
           <div className="space-y-4">
@@ -37,7 +36,7 @@ export function Contact() {
                 </svg>
               </div>
               <div>
-                <p className="text-[14px] font-medium text-text">Email</p>
+                <p className="text-[14px] font-medium text-text">E-Mail</p>
                 <p className="text-[13px] text-text-secondary">
                   {siteConfig.email}
                 </p>
@@ -73,9 +72,9 @@ export function Contact() {
               href={siteConfig.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-3 p-4 rounded-lg border border-border hover:border-[#181717]/30 hover:bg-bg-subtle transition-colors"
+              className="group flex items-center gap-3 p-4 rounded-lg border border-border hover:border-accent/30 hover:bg-bg-subtle transition-colors"
             >
-              <div className="w-10 h-10 rounded-md bg-bg-subtle border border-border flex items-center justify-center text-text-muted group-hover:text-[#181717] transition-colors">
+              <div className="w-10 h-10 rounded-md bg-bg-subtle border border-border flex items-center justify-center text-text-muted group-hover:text-text transition-colors">
                 <svg
                   width="18"
                   height="18"
